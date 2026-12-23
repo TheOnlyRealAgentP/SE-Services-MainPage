@@ -1,0 +1,18 @@
+{%- comment -%} BreadcrumbList for service pages: Home > Septic & Aerobic or Engineering > service. Matches the visible breadcrumbs. {%- endcomment -%}
+{%- assign svc = site.data.services | where: "id", page.service_id | first -%}
+{%- if page.side == "engineering" -%}
+  {%- assign hub_url = "/engineering/" -%}{%- assign hub_name = "Engineering" -%}
+{%- else -%}
+  {%- assign hub_url = "/services" -%}{%- assign hub_name = "Septic & Aerobic" -%}
+{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": {{ hub_name | jsonify }}, "item": {{ hub_url | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ svc.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>

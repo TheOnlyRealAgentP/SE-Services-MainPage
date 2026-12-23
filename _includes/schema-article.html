@@ -1,0 +1,17 @@
+{%- comment -%} Article data for guide pages (set `article: true` and `date_published` in front matter). {%- endcomment -%}
+{%- assign b = site.data.business -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.h1 | default: page.title | jsonify }},
+  "description": {{ page.description | strip | jsonify }},
+  "image": {{ "/assets/img/og-image.jpg" | absolute_url | jsonify }},
+  "datePublished": {{ page.date_published | jsonify }},
+  "dateModified": {{ page.date_modified | default: page.date_published | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": "en-US",
+  "author": { "@id": "{{ b.url }}/#business" },
+  "publisher": { "@type": "Organization", "@id": "{{ b.url }}/#business", "name": {{ b.name | jsonify }}, "logo": { "@type": "ImageObject", "url": {{ "/assets/img/logo.png" | absolute_url | jsonify }} } }
+}
+</script>
